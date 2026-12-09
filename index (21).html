@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Технология, 6 класс — Оценка качества проектного изделия из металла (09.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --steel: #334155;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 4vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #1e40af, #0f766e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Interactive SVG & Controls */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Interactive Rubric Card */
+    .rubric-box {
+      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .rubric-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .rubric-label {
+      flex: 1 1 260px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .rubric-label small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .score-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .score-btn {
+      min-height: 44px;
+      min-width: 58px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .score-btn.picked-0 { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .score-btn.picked-1 { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .score-btn.picked-2 { background: #dcfce7; border-color: #15803d; color: #14532d; }
+
+    .rubric-summary {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Safety Cards */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .safety-card {
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .safety-card strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 250px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Технология</span>
+        <span class="badge">6 класс</span>
+        <span class="badge">Дата создания: 09.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Оценка качества проектного изделия из металла</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: изучите критерии качества и контрольно-измерительные инструменты слесаря, попробуйте экспертную карту оценки, выполните практикум ОТК и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Критерии оценки качества и виды брака</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Ментальная карта</span>
+        <small>Критерии и брак (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Методы и карта</span>
+        <small>Инструменты и ТБ (12 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум ОТК</span>
+        <small>3 тренажёра (13 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Как оценивают готовое проектное изделие из металла?</h2>
+        <p><strong>Оценка качества проектного изделия</strong> — это заключительный этап работы над творческим проектом (например, совком из жести, кронштейном, коробочкой, подставкой или брелоком). Она показывает, насколько точно изделие соответствует <strong>чертежу</strong>, надёжно ли оно собрано, безопасно ли в использовании и оправданы ли затраты на его изготовление.</p>
+        <p>В отличие от простой проверки одной детали, оценка <strong>проектного изделия</strong> включает сразу 5 сторон: <strong>техническую</strong> (размеры и форма), <strong>технологическую</strong> (качество обработки и сборки), <strong>эстетическую</strong> (отделка), <strong>эргономическую и безопасную</strong> (удобство, нет острых заусенцев) и <strong>экономико-экологическую</strong>.</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Ментальная карта критериев оценки проектного изделия из металла">
+            <rect x="190" y="10" width="380" height="48" rx="12" fill="#1e3a8a"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">ОЦЕНКА ПРОЕКТНОГО ИЗДЕЛИЯ ИЗ МЕТАЛЛА</text>
+            <text x="380" y="49" text-anchor="middle" fill="#dbeafe" font-size="12">комплексная проверка перед защитой проекта</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Точность и форма</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Сборка и кромки</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Отделка и защита</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Экономика и экол.</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• Размеры по чертежу</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">• Допуск (&plusmn;0,5..1 мм)</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">• Углы 90&deg; и симметрия</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• Нет острых заусенцев</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">• Плотный фальц / клёпка</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• Жёсткость конструкции</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• Защита от коррозии</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">• Ровный слой краски</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">• Нет вмятин и царапин</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• Экономный раскрой</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• Низкая себестоимость</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• Сдача обрезков в лом</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на карточки ниже, чтобы подробно разобрать каждый критерий и виды дефектов металла.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Контроль размеров и допуска</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Качество кромок и поверхностей</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Проверка прочности соединений</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Отделка и защита от коррозии</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Экономика и экология проекта</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Исправимый и неисправимый брак</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравнение исправимого и неисправимого брака при работе с металлом</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Признак</th>
+                <th>Исправимый брак</th>
+                <th>Неисправимый брак</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Суть дефекта</strong></td>
+                <td>Ошибка, которую можно устранить дополнительной слесарной доводкой или перекрашиванием</td>
+                <td>Ошибка, при которой деталь невозможно привести в соответствие с чертежом без замены заготовки</td>
+              </tr>
+              <tr>
+                <td><strong>Примеры в металлообработке</strong></td>
+                <td>Заусенцы на кромке после ножниц по металлу; деталь длиннее чертежа на 2 мм; недожатый фальцевый шов; царапины или потёк краски</td>
+                <td>Заготовка отрезана короче допуска; сквозная трещина или надрыв металла по линии гиба; отверстие под заклёпку просверлено со смещением</td>
+              </tr>
+              <tr>
+                <td><strong>Как исправить</strong></td>
+                <td>Опилить личным напильником, зачистить шлифовальной шкуркой, дожать фальц киянкой, перекрасить</td>
+                <td>Изготовить деталь заново из новой заготовки, а испорченный металл отправить на переработку (вторсырьё)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Инструменты контроля и карта оценки &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Четыре этапа проверки качества изделия из металла</h2>
+        <p>Переключайте шаги ниже, чтобы изучить приёмы проверки геометрической точности, качества соединений и защитной отделки:</p>
+
+        <div class="step-controls" id="checkButtons">
+          <button class="step-chip active" onclick="setCheckStep(0, this)">Шаг 1: Линейка и ШЦ-1</button>
+          <button class="step-chip" onclick="setCheckStep(1, this)">Шаг 2: Слесарный угольник</button>
+          <button class="step-chip" onclick="setCheckStep(2, this)">Шаг 3: Кромки и соединения</button>
+          <button class="step-chip" onclick="setCheckStep(3, this)">Шаг 4: Защита от коррозии</button>
+        </div>
+
+        <div class="svg-stage" id="checkSvgContainer"></div>
+        <p id="checkStepDesc" class="callout-info"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Интерактивная «Карта экспертной оценки проектного изделия»</h2>
+        <p>Представьте, что вы оцениваете свой проект — <strong>совок из тонколистовой стали</strong> (или <strong>металлический кронштейн</strong>) перед защитой. Выставляйте баллы по каждому из 5 критериев (0, 1 или 2 балла) и смотрите, как формируется итоговая проектная отметка:</p>
+
+        <div class="rubric-box">
+          <div id="rubricRows"></div>
+          <div class="rubric-summary" id="rubricSummary">
+            <span>Набрано баллов: 10 из 10</span>
+            <span>Рекомендуемая оценка: 5 (Отлично)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Правила техники безопасности при контроле и доводке металла</h2>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <strong>1. Не проверяйте кромки пальцами!</strong>
+            Края тонколистового металла и заусенцы после резки или сверления острые, как бритва. Оценивайте кромку глазами и зачищайте напильником в перчатках.
+          </div>
+          <div class="safety-card">
+            <strong>2. Фиксация в тисках</strong>
+            При опиливании лишнего припуска или снятии заусенцев надёжно зажимайте деталь в слесарных тисках (через нагубники для мягких металлов).
+          </div>
+          <div class="safety-card">
+            <strong>3. Уборка стружки щёткой</strong>
+            Никогда не сдувайте металлическую пыль и опилки ртом и не сметайте их голой рукой — используйте щётку-смётку и совок.
+          </div>
+          <div class="safety-card">
+            <strong>4. Проветривание при окраске</strong>
+            Обезжиривание металла и нанесение лака или эмали выполняйте в хорошо проветриваемом помещении вдали от открытого огня.
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум ОТК &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Fixable vs Unfixable -->
+      <div class="card">
+        <h2>Тренажёр 1. «Служба ОТК по металлу»: исправимый или неисправимый брак?</h2>
+        <p>Определите для каждого из 6 дефектов проектного изделия из металла, можно ли его исправить или заготовку придётся заменить:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить заключение ОТК</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2: Tool Selection -->
+      <div class="card">
+        <h2>Тренажёр 2. Подбор контрольно-измерительного инструмента слесаря</h2>
+        <p>Выберите инструмент или метод контроля, который лучше всего подходит для каждой из 5 проверок:</p>
+        <div id="toolContainer"></div>
+        <button class="btn btn-primary" onclick="checkToolTask()">Проверить подбор инструментов</button>
+        <div class="feedback-box" id="toolFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Tolerance Check -->
+      <div class="card">
+        <h2>Тренажёр 3. Приёмка металлической детали по чертежу и допуску</h2>
+        <p><strong>Задание технолога ОТК:</strong> на чертеже длина металлической накладки (пластины) задана как <strong>120 &plusmn; 1 мм</strong> (значит, годными считаются детали длиной от <strong>119 мм до 121 мм</strong> включительно).</p>
+        <p>Вы проверили 3 проектные детали штангенциркулем. Вынесите правильный вердикт по каждой детали:</p>
+
+        <div class="callout">
+          <strong>Правило приёмки:</strong><br>
+          • От <strong>119 мм до 121 мм</strong> &rarr; <strong>Годная деталь</strong>.<br>
+          • Длиннее <strong>121 мм</strong> &rarr; <strong>Исправимый брак</strong> (лишний металл можно опилить напильником до чертежа).<br>
+          • Короче <strong>119 мм</strong> &rarr; <strong>Неисправимый брак</strong> (отрезанный металл обратно не приставишь).
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="tol1">1. Деталь № 1 имеет длину 120,5 мм:</label>
+            <select id="tol1">
+              <option value="">-- Выберите вердикт --</option>
+              <option value="ok">Годная деталь</option>
+              <option value="fix">Исправимый брак (опилить)</option>
+              <option value="bad">Неисправимый брак (заменить)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="tol2">2. Деталь № 2 имеет длину 123,0 мм:</label>
+            <select id="tol2">
+              <option value="">-- Выберите вердикт --</option>
+              <option value="ok">Годная деталь</option>
+              <option value="fix">Исправимый брак (опилить)</option>
+              <option value="bad">Неисправимый брак (заменить)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="tol3">3. Деталь № 3 имеет длину 117,0 мм:</label>
+            <select id="tol3">
+              <option value="">-- Выберите вердикт --</option>
+              <option value="ok">Годная деталь</option>
+              <option value="fix">Исправимый брак (опилить)</option>
+              <option value="bad">Неисправимый брак (заменить)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkToleranceTask()">Проверить приёмку деталей</button>
+        <div class="feedback-box" id="toleranceFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить знания и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Белов Артём">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="6 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Технология &bull; <span id="resClass">6 класс</span></p>
+          <p><strong>Тема урока:</strong> Оценка качества проектного изделия из металла</p>
+          <p><strong>Дата создания урока:</strong> 09.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума ОТК:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Критерии оценки качества и виды брака",
+      2: "Этап 2 из 4: Методы контроля, экспертная карта и ТБ",
+      3: "Этап 3 из 4: Интерактивный практикум ОТК (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Контроль точности размеров, формы и допуска",
+        body: "<p>Все линейные размеры (длина, ширина, диаметр отверстий, высота отгиба) должны совпадать с чертежом в пределах <strong>допуска</strong> (в 6 классе обычно <code>&plusmn;0,5...1,0 мм</code>).</p><ul><li>Прямые углы (90&deg;) проверяют слесарным угольником «на просвет», а криволинейный контур — наложением контрольного шаблона.</li></ul>"
+      },
+      {
+        title: "2. Качество обработки поверхностей и кромок",
+        body: "<p>После резки ножницами, рубки зубилом или сверления на металле образуются острые <strong>заусенцы</strong>.</p><ul><li>Все кромки должны быть тщательно опилены личным напильником, фаски сняты, углы слегка притуплены.</li><li>На поверхности не допускаются глубокие вмятины от молотка, царапины и следы ржавчины.</li></ul>"
+      },
+      {
+        title: "3. Проверка прочности сборочных соединений",
+        body: "<p>Качество сборки оценивают по надёжности узлов:</p><ul><li><strong>Фальцевый шов:</strong> ровный, плотно осаженный по всей длине, без раскрытия и волн.</li><li><strong>Заклёпочное соединение:</strong> листы плотно прижаты без зазора, замыкающая головка аккуратная, не перекошена, заклёпка не шатается.</li><li><strong>Резьбовое соединение:</strong> винты и гайки затянуты до упора, резьба не сорвана.</li></ul>"
+      },
+      {
+        title: "4. Защитно-декоративная отделка (защита от коррозии)",
+        body: "<p>Изделия из чёрных металлов (стали, жести) на воздухе и во влаге подвержены <strong>коррозии (ржавлению)</strong>.</p><ul><li>Для защиты и красивого вида металл шлифуют наждачной бумагой, обезжиривают и покрывают краской, эмалью или лаком (покрытие должно быть равномерным, без потёков и непрокрасов).</li><li>Цветные металлы (алюминий, медь, латунь) полируют до блеска.</li></ul>"
+      },
+      {
+        title: "5. Экономическая и экологическая оценка проекта",
+        body: "<ul><li><strong>Экономическая оценка:</strong> подсчёт стоимости заготовки, крепежа и краски (себестоимости) и сравнение с ценой готового аналога в магазине.</li><li><strong>Экологическая оценка:</strong> экономный раскрой листа с минимумом отходов, сбор обрезков и стружки для вторичной переработки (металлолом), применение нетоксичных красок.</li></ul>"
+      },
+      {
+        title: "6. Исправимый и неисправимый брак",
+        body: "<p><strong>Исправимый брак</strong> (лишние 2 мм длины, заусенцы, недожатый фальц, потёк краски) устраняют доводкой.</p><p><strong>Неисправимый брак</strong> (деталь короче допуска, трещина по линии сгиба, смещённое отверстие) требует изготовления новой детали.</p>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: 4-Step Inspection SVG Visualizer
+    const checkSteps = [
+      {
+        desc: "<strong>Шаг 1. Измерительный контроль (линейка и штангенциркуль ШЦ-1):</strong> линейкой проверяют длину и ширину с точностью до <code>1 мм</code>, а <strong>штангенциркулем ШЦ-1</strong> измеряют толщину листа, наружные размеры и диаметр отверстий с точностью до <strong>0,1 мм</strong>.",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><rect x="70" y="54" width="520" height="24" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><rect x="70" y="34" width="26" height="84" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="235" y="34" width="110" height="60" rx="3" fill="#e2e8f0" stroke="#1e40af" stroke-width="2.5"/><rect x="235" y="78" width="24" height="40" fill="#94a3b8" stroke="#1e40af" stroke-width="2"/><rect x="96" y="80" width="139" height="36" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="165" y="103" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Деталь (40,0 мм)</text><text x="290" y="69" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">Нониус (0,1 мм)</text><text x="465" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">Штанга ШЦ-1</text><text x="340" y="154" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Штангенциркуль ШЦ-1 измеряет наружные, внутренние размеры и глубину</text></svg>'
+      },
+      {
+        desc: "<strong>Шаг 2. Контроль прямого угла слесарным угольником «на просвет»:</strong> основание (полку) угольника плотно прижимают к базовой кромке детали и смотрят против света вдоль пера. Отсутствие щели подтверждает точный угол <strong>90&deg;</strong>; при наличии просвета кромку опиливают напильником.",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><rect x="85" y="42" width="150" height="88" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><rect x="65" y="130" width="185" height="20" fill="#1e3a8a"/><rect x="65" y="28" width="20" height="102" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/><text x="160" y="90" text-anchor="middle" fill="#15803d" font-size="14" font-weight="bold">90&deg; — Годно!</text><text x="160" y="168" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">Просвета нет</text><polygon points="445,42 585,42 585,130 430,130" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><rect x="410" y="130" width="190" height="20" fill="#1e3a8a"/><rect x="410" y="28" width="20" height="102" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/><polygon points="430,42 445,42 430,130" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/><text x="512" y="90" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="bold">Перекос!</text><text x="512" y="168" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">Виден просвет &rarr; опилить кромку</text></svg>'
+      },
+      {
+        desc: "<strong>Шаг 3. Проверка кромок и прочности соединений:</strong> осматривают изделие на отсутствие острых заусенцев, трещин по линиям гиба и люфтов. Фальцевый шов должен быть плотно простукан киянкой, а заклёпки — плотно стягивать листы без перекоса головки.",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><rect x="75" y="62" width="220" height="20" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="75" y="82" width="220" height="20" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M 165 62 A 18 14 0 0 1 201 62 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="175" y="62" width="16" height="40" fill="#d97706" stroke="#78350f" stroke-width="2"/><path d="M 165 102 A 18 14 0 0 0 201 102 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/><text x="185" y="142" text-anchor="middle" fill="#15803d" font-size="13" font-weight="bold">&#10004; Плотная клёпка без зазора</text><rect x="385" y="54" width="220" height="20" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="385" y="86" width="220" height="20" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><path d="M 470 54 L 516 54 L 502 42 L 484 42 Z" fill="#dc2626"/><rect x="488" y="54" width="14" height="52" fill="#dc2626"/><text x="495" y="142" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="bold">&#10006; Зазор между листами (брак)</text></svg>'
+      },
+      {
+        desc: "<strong>Шаг 4. Защитно-декоративная отделка и эстетика:</strong> поверхность очищают от окалины и жира, шлифуют мелкозернистой наждачной бумагой и покрывают эмалью или лаком. Ровное покрытие надёжно защищает сталь от <strong>коррозии (ржавчины)</strong> и придаёт проектному изделию товарный вид.",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><rect x="125" y="34" width="430" height="86" rx="12" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5"/><rect x="140" y="48" width="400" height="58" rx="8" fill="#2563eb" fill-opacity="0.18"/><circle cx="210" cy="77" r="20" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/><text x="210" y="84" text-anchor="middle" fill="#15803d" font-size="18" font-weight="bold">&#10004;</text><text x="385" y="72" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Поверхность ровная, без царапин и ржавчины</text><text x="385" y="94" text-anchor="middle" fill="#0f766e" font-size="13">Защитное покрытие без потёков и пропусков</text><text x="340" y="152" text-anchor="middle" fill="#15803d" font-size="13" font-weight="bold">Проектное изделие готово к защите!</text></svg>'
+      }
+    ];
+
+    function setCheckStep(idx, btnEl) {
+      document.querySelectorAll('#checkButtons .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('checkSvgContainer').innerHTML = checkSteps[idx].svg;
+      document.getElementById('checkStepDesc').innerHTML = checkSteps[idx].desc;
+    }
+
+    // Stage 2: Interactive Expert Rubric Card
+    const rubricCriteria = [
+      { title: "1. Точность размеров и формы", hint: "Соответствие чертежу в пределах допуска, углы 90°" },
+      { title: "2. Чистота кромок и поверхностей", hint: "Заусенцы сняты, нет вмятин и глубоких царапин" },
+      { title: "3. Прочность и аккуратность сборки", hint: "Фальц, заклёпки или винты держат плотно, без люфта" },
+      { title: "4. Защитная отделка и внешний вид", hint: "Антикоррозийное покрытие ровное, изделие эстетично" },
+      { title: "5. Функциональность, ТБ и экономичность", hint: "Удобно и безопасно в работе, экономный расход металла" }
+    ];
+    let rubricScores = [2, 2, 2, 2, 2];
+
+    function renderRubric() {
+      var box = document.getElementById('rubricRows');
+      box.innerHTML = rubricCriteria.map(function(c, i) {
+        var cur = rubricScores[i];
+        return '<div class="rubric-row">' +
+          '<div class="rubric-label">' + c.title + '<small>' + c.hint + '</small></div>' +
+          '<div class="score-btns">' +
+            '<button class="score-btn ' + (cur === 0 ? 'picked-0' : '') + '" onclick="setRubric(' + i + ', 0)">0 б.</button>' +
+            '<button class="score-btn ' + (cur === 1 ? 'picked-1' : '') + '" onclick="setRubric(' + i + ', 1)">1 б.</button>' +
+            '<button class="score-btn ' + (cur === 2 ? 'picked-2' : '') + '" onclick="setRubric(' + i + ', 2)">2 б.</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      var sum = rubricScores.reduce(function(a, b) { return a + b; }, 0);
+      var grade = "2 (Требуется переделка)";
+      var bg = "#fee2e2", col = "#991b1b";
+      if (sum >= 9) { grade = "5 (Отлично — готово к защите!)"; bg = "#dcfce7"; col = "#14532d"; }
+      else if (sum >= 7) { grade = "4 (Хорошо — мелкие замечания)"; bg = "#dbeafe"; col = "#1e3a8a"; }
+      else if (sum >= 5) { grade = "3 (Удовлетворительно — нужна доводка)"; bg = "#fef3c7"; col = "#92400e"; }
+
+      var sumBox = document.getElementById('rubricSummary');
+      sumBox.style.background = bg;
+      sumBox.style.color = col;
+      sumBox.innerHTML = '<span>Сумма экспертной карты: ' + sum + ' из 10 баллов</span><span>Оценка проекта: ' + grade + '</span>';
+    }
+
+    function setRubric(idx, val) {
+      rubricScores[idx] = val;
+      renderRubric();
+    }
+
+    // Stage 3 — Practice 1: Fixable vs Unfixable Metal Defects
+    const sortItemsData = [
+      { id: 0, text: "На кромке жестяной заготовки после резки ножницами остались острые заусенцы", type: "fix" },
+      { id: 1, text: "По линии сгиба тонколистового металла образовалась сквозная трещина (надрыв)", type: "bad" },
+      { id: 2, text: "Пластина получилась на 2 мм длиннее размера, указанного на чертеже", type: "fix" },
+      { id: 3, text: "Заготовка отрезана на 7 мм короче чертежа — деталь не достаёт до крепления", type: "bad" },
+      { id: 4, text: "Фальцевый шов на стенке совка слегка приоткрыт (недожат киянкой)", type: "fix" },
+      { id: 5, text: "Отверстие под заклёпку Ø 5 мм просверлено со смещением на 8 мм от центра", type: "bad" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-fix" onclick="pickSort(' + item.id + ', \'fix\')">Исправимый брак</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-bad" onclick="pickSort(' + item.id + ', \'bad\')">Неисправимый брак</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      document.getElementById('sort-' + id + '-fix').classList.toggle('picked', val === 'fix');
+      document.getElementById('sort-' + id + '-bad').classList.toggle('picked', val === 'bad');
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Определите вид брака для всех 6 ситуаций перед проверкой.";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 дефектов классифицированы безошибочно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно определено " + correct + " из 6. Помните: заусенцы, лишние 2 мм и недожатый фальц легко исправить доводкой, а трещину, нехватку длины и смещённое отверстие — нет.";
+      }
+    }
+
+    // Stage 3 — Practice 2: Tool Selection
+    const toolItemsData = [
+      { id: 0, text: "Измерить толщину стального листа или диаметр отверстия с точностью до 0,1 мм", type: "caliper" },
+      { id: 1, text: "Проверить прямой угол (90°) сгиба кронштейна методом «на просвет»", type: "square" },
+      { id: 2, text: "Проверить совпадение сложного фигурного контура брелока или декоративной накладки", type: "template" },
+      { id: 3, text: "Обнаружить царапины, вмятины, следы ржавчины и потёки эмали", type: "visual" },
+      { id: 4, text: "Измерить длину развёртки совка 220 мм с точностью до 1 мм", type: "ruler" }
+    ];
+    const userToolAnswers = {};
+
+    function renderToolTask() {
+      var container = document.getElementById('toolContainer');
+      container.innerHTML = toolItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="tool-' + item.id + '-ruler" onclick="pickTool(' + item.id + ', \'ruler\')">Линейка</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-caliper" onclick="pickTool(' + item.id + ', \'caliper\')">Штангенциркуль</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-square" onclick="pickTool(' + item.id + ', \'square\')">Угольник</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-template" onclick="pickTool(' + item.id + ', \'template\')">Шаблон</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-visual" onclick="pickTool(' + item.id + ', \'visual\')">Осмотр</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickTool(id, val) {
+      userToolAnswers[id] = val;
+      ['ruler', 'caliper', 'square', 'template', 'visual'].forEach(function(k) {
+        document.getElementById('tool-' + id + '-' + k).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkToolTask() {
+      var fb = document.getElementById('toolFeedback');
+      if (Object.keys(userToolAnswers).length < toolItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите инструмент или метод контроля для всех 5 задач.";
+        return;
+      }
+      var correct = 0;
+      toolItemsData.forEach(function(item) {
+        if (userToolAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === toolItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Превосходно! Все 5 контрольно-измерительных инструментов подобраны точно (5 из 5).";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно подобрано " + correct + " из 5. Точность 0,1 мм даёт штангенциркуль; угол 90° — слесарный угольник; кривой контур — шаблон; краска и ржавчина — визуальный осмотр.";
+      }
+    }
+
+    // Stage 3 — Practice 3: Tolerance Check (120 ± 1 mm)
+    function checkToleranceTask() {
+      var t1 = document.getElementById('tol1').value;
+      var t2 = document.getElementById('tol2').value;
+      var t3 = document.getElementById('tol3').value;
+      var fb = document.getElementById('toleranceFeedback');
+
+      if (!t1 || !t2 || !t3) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Вынесите решение по всем трём деталям.";
+        return;
+      }
+
+      if (t1 === "ok" && t2 === "fix" && t3 === "bad") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! 120,5 мм входит в допуск 119–121 мм (годная деталь); 123 мм длиннее (исправимый брак — можно опилить 2–3 мм); 117 мм короче допуска (неисправимый брак).";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибка. Допуск 120 ± 1 мм означает диапазон от 119 до 121 мм: 120,5 мм — годная; 123 мм — исправимый брак (лишний припуск); 117 мм — неисправимый брак.";
+      }
+    }
+
+    // Stage 4: Quiz Data (7 questions, 6th grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Каким слесарным инструментом измеряют толщину металла или диаметр отверстия с высокой точностью (до 0,1 мм)?",
+        options: [
+          "Штангенциркулем (ШЦ-1)",
+          "Слесарным угольником",
+          "Киянкой",
+          "Чертилкой"
+        ],
+        answer: 0,
+        explain: "Штангенциркуль ШЦ-1 оснащён шкалой нониуса и позволяет выполнять измерения с точностью до 0,1 мм."
+      },
+      {
+        type: "single",
+        q: "2. Какой из перечисленных дефектов проектного изделия из металла относится к НЕИСПРАВИМОМУ браку?",
+        options: [
+          "Острые заусенцы на кромке после резания ножницами по металлу",
+          "Заготовка отрезана на 6 мм короче размера, заданного на чертеже",
+          "Небольшой подтёк эмали после окрашивания",
+          "Недожатый фальцевый шов"
+        ],
+        answer: 1,
+        explain: "Недостающую длину металлической детали невозможно нарастить слесарной доводкой — требуется новая заготовка."
+      },
+      {
+        type: "single",
+        q: "3. Для чего готовое проектное изделие из чёрной тонколистовой стали покрывают краской, эмалью или лаком?",
+        options: [
+          "Чтобы увеличить вес изделия",
+          "Для защиты металла от коррозии (ржавчины) и улучшения внешнего вида",
+          "Чтобы скрыть незатянутые винты и трещины",
+          "Чтобы металл стал мягче при сгибании"
+        ],
+        answer: 1,
+        explain: "Лакокрасочное покрытие изолирует сталь от влаги и кислорода, предотвращая ржавление, и придаёт изделию аккуратный вид."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА обязательных правила техники безопасности при контроле качества и доводке металлического изделия:",
+        options: [
+          "Не проверять гладкость свежеотрезанной кромки или отверстия голыми пальцами — можно порезаться о заусенцы",
+          "Сдувать металлические опилки с верстака ртом",
+          "Перед опиливанием заусенцев и припуска надёжно зажимать деталь в слесарных тисках",
+          "Прикладывать слесарный угольник к детали, не убирая металлическую стружку"
+        ],
+        answers: [0, 2],
+        explain: "Острые заусенцы легко ранят кожу, а опиливание выполняется только с надёжно закреплённой в тисках деталью. Опилки убирают щёткой-смёткой."
+      },
+      {
+        type: "single",
+        q: "5. Что проверяют с помощью слесарного угольника методом «на просвет»?",
+        options: [
+          "Толщину лакокрасочного покрытия",
+          "Соответствие угла между кромками (или угла сгиба) ровно 90°",
+          "Твёрдость металла",
+          "Диаметр заклёпки"
+        ],
+        answer: 1,
+        explain: "Слесарный угольник позволяет визуально («на просвет») проверить точность прямого угла 90° и ровность кромки."
+      },
+      {
+        type: "number",
+        q: "6. По чертежу длина металлической пластины равна 80 мм, а допуск составляет ±1 мм. Какова НАИБОЛЬШАЯ годная длина пластины (в мм)? (Введите только число)",
+        validAnswers: ["81"],
+        explain: "Наибольший допустимый размер равен 80 + 1 = 81 мм (диапазон годности: от 79 мм до 81 мм)."
+      },
+      {
+        type: "single",
+        q: "7. Что включает в себя экономическая и экологическая оценка проектного изделия из металла?",
+        options: [
+          "Только измерение длины изделия линейкой",
+          "Расчёт себестоимости (затрат на материалы), экономный раскрой листа и передачу обрезков металла в переработку",
+          "Выбор самого дорогого материала из возможных",
+          "Отказ от составления чертежа перед изготовлением"
+        ],
+        answer: 1,
+        explain: "Грамотный проект сочетает низкую себестоимость, минимум отходов при разметке и бережное отношение к природе (переработка металла)."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "number") {
+          inputsHtml = '<input type="text" id="q_num_' + idx + '" class="text-input" placeholder="Введите число (например: 81)">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          var raw = (document.getElementById('q_num_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "6 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    setCheckStep(0, document.querySelector('#checkButtons .step-chip'));
+    renderRubric();
+    renderSortTask();
+    renderToolTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
